@@ -35,9 +35,17 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
   const [key, setKey] = useState("");
   const [content, setContent] = useState("");
   const [tags, setTags] = useState("");
+  const [jsonError, setJsonError] = useState<string | null>(null);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    try {
+      JSON.parse(content);
+      setJsonError(null);
+    } catch {
+      setJsonError("Invalid JSON");
+      return;
+    }
     const data: MessageFormData = {
       messageType,
       channel,
@@ -114,10 +122,17 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
             <Textarea
               id="content"
               value={content}
-              onChange={(e) => setContent(e.target.value)}
+              onChange={(e) => {
+                setContent(e.target.value);
+                if (jsonError) setJsonError(null);
+              }}
               placeholder='{"key": "value"}'
               rows={5}
+              className={jsonError ? "border-destructive" : ""}
             />
+            {jsonError && (
+              <p className="text-sm text-destructive">{jsonError}</p>
+            )}
           </div>
 
           {messageType === "POST" && (
