@@ -25,9 +25,10 @@ export interface MessageFormData {
 
 interface MessageFormProps {
   onSubmit: (data: MessageFormData) => void;
+  loading?: boolean;
 }
 
-export function MessageForm({ onSubmit }: MessageFormProps) {
+export function MessageForm({ onSubmit, loading }: MessageFormProps) {
   const [messageType, setMessageType] = useState<MessageType>("POST");
   const [channel, setChannel] = useState("TEST");
   const [postType, setPostType] = useState("");
@@ -131,8 +132,8 @@ export function MessageForm({ onSubmit }: MessageFormProps) {
             </div>
           )}
 
-          <Button type="submit" className="mt-2">
-            Submit
+          <Button type="submit" className="mt-2" disabled={loading}>
+            {loading ? "Sending..." : "Submit"}
           </Button>
         </form>
       </CardContent>
