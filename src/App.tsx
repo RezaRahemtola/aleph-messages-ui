@@ -1,8 +1,13 @@
 import { useAccount } from "wagmi";
 import { Header } from "./components/Header";
+import { MessageForm, type MessageFormData } from "./components/MessageForm";
 
 function App() {
   const { isConnected } = useAccount();
+
+  function handleSubmit(data: MessageFormData) {
+    console.log("Form submitted:", data);
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -11,6 +16,7 @@ function App() {
         {!isConnected && (
           <p className="text-muted-foreground">Connect your wallet to get started.</p>
         )}
+        {isConnected && <MessageForm onSubmit={handleSubmit} />}
       </main>
     </div>
   );
