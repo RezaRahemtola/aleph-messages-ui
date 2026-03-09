@@ -16,7 +16,7 @@ export async function sendAlephMessage(
     throw new Error("No Ethereum provider found. Install MetaMask or another wallet extension.");
   }
   const account = await getAccountFromProvider(window.ethereum);
-  const client = new AuthenticatedAlephHttpClient(account);
+  const client = new AuthenticatedAlephHttpClient(account, data.apiServer);
 
   let result: any;
 

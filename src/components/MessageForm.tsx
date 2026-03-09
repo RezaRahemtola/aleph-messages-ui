@@ -20,6 +20,7 @@ export interface MessageFormData {
   postType?: string;
   key?: string;
   content: string;
+  apiServer?: string;
 }
 
 interface MessageFormProps {
@@ -33,6 +34,7 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
   const [postType, setPostType] = useState("");
   const [key, setKey] = useState("");
   const [content, setContent] = useState("");
+  const [apiServer, setApiServer] = useState("https://api3.aleph.im");
   const [jsonError, setJsonError] = useState<string | null>(null);
 
   function handleSubmit(e: FormEvent) {
@@ -48,6 +50,7 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
       messageType,
       channel,
       content,
+      ...(apiServer && { apiServer }),
     };
     if (messageType === "POST") {
       if (postType) data.postType = postType;
@@ -88,6 +91,16 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
               value={channel}
               onChange={(e) => setChannel(e.target.value)}
               placeholder="TEST"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="apiServer">API Server</Label>
+            <Input
+              id="apiServer"
+              value={apiServer}
+              onChange={(e) => setApiServer(e.target.value)}
+              placeholder="https://api3.aleph.im"
             />
           </div>
 
