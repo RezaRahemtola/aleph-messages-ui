@@ -4,7 +4,7 @@ import { Button } from "./ui/button";
 
 export function ConnectButton() {
   const { address, isConnected } = useAccount();
-  const { connect } = useConnect();
+  const { connect, isPending } = useConnect();
   const { disconnect } = useDisconnect();
 
   if (isConnected && address) {
@@ -21,8 +21,8 @@ export function ConnectButton() {
   }
 
   return (
-    <Button onClick={() => connect({ connector: injected() })}>
-      Connect Wallet
+    <Button onClick={() => connect({ connector: injected() })} disabled={isPending}>
+      {isPending ? "Connecting..." : "Connect Wallet"}
     </Button>
   );
 }

@@ -20,7 +20,6 @@ export interface MessageFormData {
   postType?: string;
   key?: string;
   content: string;
-  tags?: string;
 }
 
 interface MessageFormProps {
@@ -34,7 +33,6 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
   const [postType, setPostType] = useState("");
   const [key, setKey] = useState("");
   const [content, setContent] = useState("");
-  const [tags, setTags] = useState("");
   const [jsonError, setJsonError] = useState<string | null>(null);
 
   function handleSubmit(e: FormEvent) {
@@ -53,9 +51,9 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
     };
     if (messageType === "POST") {
       if (postType) data.postType = postType;
-      if (tags) data.tags = tags;
     } else {
-      if (key) data.key = key;
+      if (!key) return;
+      data.key = key;
     }
     onSubmit(data);
   }
@@ -107,12 +105,13 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
 
           {messageType === "AGGREGATE" && (
             <div className="flex flex-col gap-1.5">
-              <Label htmlFor="key">Key</Label>
+              <Label htmlFor="key">Key *</Label>
               <Input
                 id="key"
                 value={key}
                 onChange={(e) => setKey(e.target.value)}
                 placeholder="my-key"
+                required
               />
             </div>
           )}
@@ -134,18 +133,6 @@ export function MessageForm({ onSubmit, loading }: MessageFormProps) {
               <p className="text-sm text-destructive">{jsonError}</p>
             )}
           </div>
-
-          {messageType === "POST" && (
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="tags">Tags (comma-separated)</Label>
-              <Input
-                id="tags"
-                value={tags}
-                onChange={(e) => setTags(e.target.value)}
-                placeholder="tag1, tag2"
-              />
-            </div>
-          )}
 
           <Button type="submit" className="mt-2" disabled={loading}>
             {loading ? "Sending..." : "Submit"}

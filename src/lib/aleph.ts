@@ -12,6 +12,9 @@ export interface AlephResult {
 export async function sendAlephMessage(
   data: MessageFormData
 ): Promise<AlephResult> {
+  if (!window.ethereum) {
+    throw new Error("No Ethereum provider found. Install MetaMask or another wallet extension.");
+  }
   const account = await getAccountFromProvider(window.ethereum);
   const client = new AuthenticatedAlephHttpClient(account);
 
@@ -29,7 +32,7 @@ export async function sendAlephMessage(
   } else {
     const content = JSON.parse(data.content);
     result = await client.createAggregate({
-      key: data.key || "default",
+      key: data.key!,
       content,
       channel: data.channel,
       address: account.address,
